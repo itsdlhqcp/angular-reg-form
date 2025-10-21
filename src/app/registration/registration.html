@@ -1,0 +1,147 @@
+<p>registration works!</p>
+<div class="container">
+    <div class="form-card" *ngIf="!submitted">
+      <div class="header">
+        <h2>Registration here</h2>
+        <p>Create your account</p>
+      </div>
+  
+      <div [formGroup]="registrationForm">
+        <!-- First Name -->
+        <div class="form-group">
+          <label>First Name <span class="required">*</span></label>
+          <input
+            type="text"
+            formControlName="firstName"
+            [class.invalid]="isFieldInvalid('firstName')"
+            maxlength="5"
+          />
+          <div class="error" *ngIf="isFieldInvalid('firstName')">
+            ⚠️ {{ getErrorMessage('firstName') }}
+          </div>
+        </div>
+  
+        <!-- Last Name -->
+        <div class="form-group">
+          <label>Last Name</label>
+          <input
+            type="text"
+            formControlName="lastName"
+            [class.invalid]="isFieldInvalid('lastName')"
+            maxlength="10"
+          />
+          <div class="error" *ngIf="isFieldInvalid('lastName')">
+            ⚠️ {{ getErrorMessage('lastName') }}
+          </div>
+        </div>
+  
+        <!-- Age renderrs here-->
+        <div class="form-group">
+          <label>Age <span class="required">*</span></label>
+          <input
+            type="number"
+            formControlName="age"
+            [class.invalid]="isFieldInvalid('age')"
+          />
+          <div class="error" *ngIf="isFieldInvalid('age')">
+            ⚠️ {{ getErrorMessage('age') }}
+          </div>
+        </div>
+  
+        <!-- Email -->
+        <div class="form-group">
+          <label>Email <span class="required">*</span></label>
+          <input
+            type="email"
+            formControlName="email"
+            [class.invalid]="isFieldInvalid('email')"
+          />
+          <div class="error" *ngIf="isFieldInvalid('email')">
+            ⚠️ {{ getErrorMessage('email') }}
+          </div>
+        </div>
+  
+        <!-- Gender -->
+        <div class="form-group">
+          <label>Gender <span class="required">*</span></label>
+          <select
+            formControlName="gender"
+            [class.invalid]="isFieldInvalid('gender')"
+          >
+            <option value="">Select gender...</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Prefer Not to Say">Prefer Not to Say</option>
+          </select>
+          <div class="error" *ngIf="isFieldInvalid('gender')">
+            ⚠️ {{ getErrorMessage('gender') }}
+          </div>
+        </div>
+  
+        <!-- Password -->
+        <div class="form-group">
+          <label>Password <span class="required">*</span></label>
+          <div class="password-wrapper">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              [class.invalid]="isFieldInvalid('password')"
+            />
+            <button type="button" class="toggle-btn" (click)="togglePasswordVisibility()">
+              {{ showPassword ? '👁️' : '👁️‍🗨️' }}
+            </button>
+          </div>
+          <div class="error" *ngIf="isFieldInvalid('password')">
+            ⚠️ {{ getErrorMessage('password') }}
+          </div>
+        </div>
+  
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label>Confirm Password <span class="required">*</span></label>
+          <div class="password-wrapper">
+            <input
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              formControlName="confirmPassword"
+              [class.invalid]="isFieldInvalid('confirmPassword')"
+            />
+            <button type="button" class="toggle-btn" (click)="toggleConfirmPasswordVisibility()">
+              {{ showConfirmPassword ? '👁️' : '👁️‍🗨️' }}
+            </button>
+          </div>
+          <div class="error" *ngIf="isFieldInvalid('confirmPassword')">
+            ⚠️ {{ getErrorMessage('confirmPassword') }}
+          </div>
+        </div>
+  
+        <!-- Submit Button -->
+        <button
+          class="submit-btn"
+          [disabled]="!registrationForm.valid"
+          (click)="onSubmit()"
+        >
+          Register
+        </button>
+      </div>
+  
+      <p class="footer-text">
+        Already have an account? <a href="#">Sign in</a>
+      </p>
+    </div>
+  
+    <!-- Success Screen -->
+    <div class="success-card" *ngIf="submitted">
+      <div class="success-icon">✓</div>
+      <h2>Registration Successful!</h2>
+      <p>Your account has been created successfully.</p>
+      <div class="details">
+        <p><strong>Name:</strong> {{ registrationForm.get('firstName')?.value }} {{ registrationForm.get('lastName')?.value }}</p>
+        <p><strong>Age:</strong> {{ registrationForm.get('age')?.value }}</p>
+        <p><strong>Email:</strong> {{ registrationForm.get('email')?.value }}</p>
+        <p><strong>Gender:</strong> {{ registrationForm.get('gender')?.value }}</p>
+      </div>
+      <button class="submit-btn" (click)="resetForm()">
+        Create Another Account
+      </button>
+    </div>
+  </div>
